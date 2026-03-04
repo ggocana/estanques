@@ -1,0 +1,1801 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tintal - Menú Principal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f0f8ff;
+      color: #333;
+    }
+    h1 {
+      text-align: center;
+      color: #006699;
+      margin-bottom: 30px;
+    }
+    #loginForm {
+      max-width: 400px;
+      margin: 0 auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    #dashboard {
+      display: none;
+      max-width: 1000px;
+      margin: 0 auto;
+    } 
+    #userWelcome {
+      text-align: center;
+      font-size: 1.4em;
+      margin-bottom: 40px;
+      color: #006699;
+    }
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 25px;
+    }
+    .menu-card {
+      background: white;
+      border-radius: 12px;
+      padding: 30px 20px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .menu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+    .menu-card h3 {
+      margin: 15px 0 10px;
+      color: #006699;
+    }
+    .menu-card p {
+      color: #555;
+      font-size: 0.95em;
+    }
+    .menu-card button {
+      background: #006699;
+      color: white;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 6px;
+      font-size: 1em;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+    #logoutBtn {
+      display: block;
+      margin: 40px auto 20px;
+      background: #c0392b;
+      color: white;
+      border: none;
+      padding: 15px 40px;
+      border-radius: 6px;
+      font-size: 1.1em;
+      cursor: pointer;
+    }
+    .section {
+      display: none;
+      margin-top: 40px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .section.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+    
+  <div id="status" class="offline">Offline - Datos guardados localmente</div>
+
+  <!-- Login -->
+  <form id="loginForm">
+    <h1>Granja El Tintal</h1>
+    <label for="email">Email</label>
+    <input type="email" id="email" required>
+    <br><br>
+    <label for="password">Password</label>
+    <input type="password" id="password" required>
+    <br><br>
+    <button type="submit">Ingresar</button>
+  </form>
+
+  <!-- Dashboard / Menú Principal -->
+  <div id="dashboard">
+    <h1 id="userWelcome">Bienvenido</h1>
+
+    <div class="menu-grid">
+      <div class="menu-card" onclick="mostrarSeccion('ciclos')">
+        <h3>Administrar Ciclos</h3>
+        <p>Iniciar, consultar y cerrar ciclos de producción</p>
+        <button>Entrar</button>
+      </div>
+
+      <div class="menu-card" onclick="mostrarSeccion('captura')">
+        <h3>Captura de Variables</h3>
+        <p>Parámetros del agua, alimento, acciones, ...</p>
+        <button>Entrar</button>
+      </div>
+
+      <div class="menu-card" onclick="mostrarSeccion('biometrias')">
+        <h3>Captura de Biometrías</h3>
+        <p>Tallas, pesos, distribución, estadísticas</p>
+        <button>Entrar</button>
+      </div>
+
+      <div class="menu-card" onclick="mostrarSeccion('laboratorio')">
+        <h3>Laboratorio</h3>
+        <p>Evaluaciones sanitarias y comentarios</p>
+        <button>Entrar</button>
+      </div>
+
+      <div class="menu-card" onclick="mostrarSeccion('cosechas')">
+        <h3>Cosechas</h3>
+        <p>Registro y consulta de cosechas</p>
+        <button>Entrar</button>
+      </div>
+
+      <div class="menu-card" onclick="mostrarSeccion('comercial')">
+        <h3>Información Comercial</h3>
+        <p>Trazabilidad, pronósticos y datos para clientes</p>
+        <button>Entrar</button>
+      </div>
+    </div>
+
+    <button id="logoutBtn" onclick="cerrarSesión()">Cerrar Sesión</button>
+  </div>
+
+
+
+<!-- **************************************************************** CICLOS -->
+    <!-- Formulario capturar ciclos -->
+    <div id="section-ciclos" class="section">
+        <button onclick="regresarDashboard()" style="background:#7f8c8d; color:white; padding:10px 20px; border:none; border-radius:6px; margin-bottom:20px; cursor:pointer;">
+        ← Regresar al Menú Principal
+        </button>
+
+        <h2>Administrar Ciclos</h2>
+        <!-- Botón nuevo ciclo -->
+        <button id="btnNuevoCiclo" style="background:#27ae60; color:white; padding:12px 24px; border:none; border-radius:6px; margin-bottom:30px; cursor:pointer;">
+            + Iniciar Nuevo Ciclo
+        </button>
+
+        <!-- Listado -->
+        <div id="listaCiclos">
+            <h3>Ciclos Activos y Cerrados</h3>
+            <table style="width:100%; border-collapse:collapse; margin-top:20px;">
+                <thead>
+                    <tr style="background:#006699; color:white;">
+                        <th style="padding:10px; border:1px solid #ddd;">Código</th>
+                        <th style="padding:10px; border:1px solid #ddd;">Estanque</th>
+                        <th style="padding:10px; border:1px solid #ddd;">Fecha Siembra</th>
+                        <th style="padding:10px; border:1px solid #ddd;">Organismos</th>
+                        <th style="padding:10px; border:1px solid #ddd;">Talla inicial (g)</th>
+                        <th style="padding:10px; border:1px solid #ddd;">Estado</th>
+                        <th style="padding:10px; border:1px solid #ddd;">Proveedor</th>
+                        <th style="padding:10px; border:1px solid #ddd;">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaCiclos">
+                    <tr><td colspan="6" style="text-align:center; padding:20px;">Cargando ciclos...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Formulario nuevo ciclo -->
+        <form id="formNuevoCiclo" style="display:none; margin-top:40px; background:#fff; padding:30px; border-radius:10px; box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+            <h3>Iniciar Nuevo Ciclo</h3>
+
+            <label for="estanqueNuevo">Estanque</label>
+            <select id="estanqueNuevo" required>
+                <option value="">Selecciona estanque</option>
+            </select>
+
+            <label for="fechaSiembra">Fecha de Siembra</label>
+            <input type="date" id="fechaSiembra" required>
+
+            <label for="organismos">Cantidad de Organismos a Sembrar</label>
+            <input type="number" id="organismos" min="1" required>
+
+            <label for="tallaInicial">Talla Inicial Promedio (gr)</label>
+            <input type="number" id="tallaInicial" step="0.1" min="0" required>
+    
+            <label for="origen">Origen</label> 
+            <select id="origen" required>
+                <option value="">Selecciona origen</option>
+                <option value="propia">Producción propia</option>
+                <option value="comprado">Comprado</option>
+                <option value="otro">Otro</option>
+            </select>
+            
+            <div id="proveedorGroup" style="display:none; margin-top:15px;">
+                <label for="proveedor">Proveedor</label>
+                <select id="proveedor" required>
+                    <option value="">Selecciona proveedor</option>
+                </select>
+            </div>
+
+            <label for="notasCiclo">Notas Iniciales</label>
+            <textarea id="notasCiclo"></textarea>
+
+            <div style="margin-top:30px;">
+                <button type="button" id="guardarCiclo" style="background:#27ae60; color:white; padding:12px 30px; border:none; border-radius:6px; cursor:pointer;">
+                    Guardar Ciclo
+                </button>
+                <button type="button" onclick="cancelarNuevoCiclo()" style="background:#c0392b; color:white; padding:12px 30px; border:none; border-radius:6px; cursor:pointer; margin-left:15px;">
+                    Cancelar
+                </button>
+            </div>
+
+        </form>
+
+    </div>
+
+
+
+<!-- *********************************************************** MOVIMIENTOS -->
+    <!-- Formulario captura movimientos -->
+    <div id="section-captura" class="section">
+        <button onclick="regresarDashboard()" style="background:#7f8c8d; color:white; padding:10px 20px; border:none; border-radius:6px; margin-bottom:20px; cursor:pointer;">
+            ← Regresar al Menú Principal
+        </button>
+        <h2>Captura de Variables</h2>
+        <form id="capturaForm">
+            <label for="estanque">Estanque</label>
+            <select id="estanque" required>
+                <option value="">Selecciona estanque</option>
+            </select>
+
+            <label for="variable">Variable</label>
+            <select id="variable" required></select>
+
+            <label for="valor">Valor</label>
+            <input type="text" id="valor" required>
+
+            <label for="notas">Notas</label>
+            <textarea id="notas"></textarea>
+
+            <label for="foto">Foto / Video (desde galería o cámara)</label>
+            <input type="file" id="foto" accept="image/*,video/*" capture="camera" multiple>
+            <div id="previewContainer" style="margin-top:10px;"></div>
+        
+            <img id="preview" style="display:none; max-width:100%; margin-top:10px;">
+            <video id="videoPreview" style="display:none; max-width:100%; margin-top:10px;" controls></video>
+
+            <button type="submit" style="margin-top:30px; background:#27ae60; color:white; padding:15px; border:none; border-radius:6px; width:100%;">
+                Guardar Captura
+            </button>
+        </form>
+    </div>
+
+
+
+<!-- ************************************************************ BIOMETRIAS -->
+    <!-- Formulario BIOMETRIAS -->
+    <div id="section-biometrias" class="section">
+        <button onclick="regresarDashboard()" style="background:#7f8c8d; color:white; padding:10px 20px; border:none; border-radius:6px; margin-bottom:20px; cursor:pointer;">
+            ← Regresar al Menú Principal
+        </button>
+
+        <h2>Captura de Biometrías</h2>
+        <form id="biometriaForm">
+            <label for="cicloBiometria">Ciclo / Estanque</label>
+            <select id="cicloBiometria" required>
+                <option value="">Selecciona</option>
+            </select>
+
+            <label for="diametroAtarraya">Diámetro de atarraya</label>
+            <select id="diametroAtarraya" required>
+                <option value="">Selecciona</option>
+                <option value="1m">1 m</option>
+                <option value="1.5m">1.5 m</option>
+                <option value="2m">2 m</option>
+                <option value="otro">Otro</option>
+            </select>
+
+            <div style="margin:20px 0;">
+                <label for="pesoActual">Peso del pez (g)</label>
+                <input type="number" id="pesoActual" step="0.01" min="0" placeholder="Ej. 35.14" style="font-size:1.8em; padding:15px; width:100%; text-align:center;">
+            </div>
+
+            <div style="margin:20px 0; text-align:center;">
+                <button type="button" id="guardarPesoBtn" style="background:#27ae60; color:white; font-size:1.4em; padding:20px 40px; border:none; border-radius:10px; width:80%;">
+                    Guardar peso
+                </button>
+                <button type="button" id="siguienteAtarrayaBtn" style="background:#f39c12; color:white; font-size:1.2em; padding:12px 30px; border:none; border-radius:8px; margin-top:15px;">
+                    Siguiente atarraya
+                </button>
+            </div>
+
+            <div id="resumenBiometria" style="margin:20px 0; padding:15px; background:#f8f9fa; border:1px solid #ddd; border-radius:8px; text-align:center;">
+                <strong>Resumen actual:</strong><br>
+                Atarraya actual: <span id="atarrayaActual">1</span><br>
+                Total peces: <span id="totalPeces">0</span><br>
+                Peso promedio: <span id="pesoPromedio">0.00 g</span><br>
+                Mínimo: <span id="pesoMin">0.00 g</span> | Máximo: <span id="pesoMax">0.00 g</span>
+            </div>
+
+            <label for="notasBiometria">Notas</label>
+            <textarea id="notasBiometria" rows="3"></textarea>
+
+            <label for="fotosBiometria" style="margin-top:20px;">Fotos / Videos (opcional)</label>
+            <input type="file" id="fotosBiometria" accept="image/*,video/*" multiple capture="camera">
+
+            <div id="previewBiometria" style="margin-top:10px; display:flex; flex-wrap:wrap;"></div>
+
+            <button type="submit" style="margin-top:30px; background:#2980b9; color:white; padding:15px; border:none; border-radius:6px; width:100%; font-size:1.2em;">
+                Terminar y guardar biometría
+            </button>
+        </form>
+    </div>
+
+
+
+<!-- *********************************************************** LABORATORIO -->
+    <div id="section-laboratorio" class="section">
+        <button onclick="regresarDashboard()" style="background:#7f8c8d; color:white; padding:10px 20px; border:none; border-radius:6px; margin-bottom:20px; cursor:pointer;">
+        ← Regresar al Menú Principal
+        </button>
+        <h2>Laboratorio</h2>
+        <p>En desarrollo...</p>
+    </div>
+
+
+
+<!-- ************************************************************** COSECHAS -->
+    <div id="section-cosechas" class="section">
+        <button onclick="regresarDashboard()" style="background:#7f8c8d; color:white; padding:10px 20px; border:none; border-radius:6px; margin-bottom:20px; cursor:pointer;">
+            ← Regresar al Menú Principal
+        </button>
+
+        <h2>Cosechas</h2>
+        <label for="cliente">Cliente</label>
+        <select id="cliente" required>
+            <option value="">Selecciona cliente</option>
+        </select>
+        
+        <label style="display:block; margin-bottom:15px; font-size:1.2em; font-weight:bold;">
+            <input type="checkbox" id="conFactura">
+                FACTURA
+        </label>
+
+        <form id="cosechaForm">
+<!-- Sección común -->
+            <div id="seccionComun">
+                <label for="fechaCosecha">Fecha de cosecha</label>
+                <input type="date" id="fechaCosecha" value="" required>
+
+                <h3>Producto y clasificación</h3>
+                <label for="productoTipo">Tipo de producto</label>
+                <select id="productoTipo" required>
+                    <option value="">Selecciona</option>
+                    <option value="entera">Tilapia entera</option>
+                    <option value="eviscerada">Tilapia eviscerada</option>
+                </select>
+
+                <div id="clasificacionContainer" style="margin-top:15px;">
+                    <label>¿Clasificación por tamaño?</label>
+                    <select id="tipoClasificacion">
+                        <option value="selecciona">Selecciona</option>
+                        <option value="ninguna">Ninguna (precio único)</option>
+                        <option value="chica-grande">Chica / Grande</option>
+                        <option value="chica-mediana-grande">Chica / Mediana / Grande</option>
+                    </select>
+
+                    <div id="tablaClasificacionWrapper" style="margin-top:10px; display:none;">
+                        <table id="tablaClasificacion" style="width:100%; border-collapse:collapse;">
+                            <thead>
+                                <tr>
+                                    <th>Categoría</th>
+                                    <th>Min gramos</th>
+                                    <th>Max gramos</th>
+                                    <th>Precio $/kg</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+                
+
+                <h3>Ciclos / Estanques involucrados</h3>
+                <div id="ciclosContainer"></div>
+                <button type="button" id="agregarCicloBtn" style="background:#2980b9; color:white; margin-top:10px;">
+                    + Agregar ciclo/estanque
+                </button>
+
+                <h3>Gastos asociados</h3>
+                <table id="tablaGastos" style="width:100%; border-collapse:collapse;">
+                        <thead>
+                            <tr>
+                                <th>Concepto</th>
+                                <th>Unidad</th>
+                                <th>Cantidad</th>
+                                <th>Importe unitario</th>
+                                <th>Total</th>
+                                <th>Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                <button type="button" id="agregarGasto" style="background:#2980b9; color:white; margin-top:10px;">
+                    + Agregar gasto
+                </button>
+            </div>
+    
+<!-- Sección Factura (oculta por defecto) -->
+            <div id="seccionFactura" style="display:none; margin-top:20px;">
+                <h3>Información para factura</h3>
+                <label for="transporte"><br>Transporte (placas, chofer, tipo camión refrigerado)</label>
+                <textarea id="transporte" rows="3"></textarea>
+
+                <label for="facturaSat">Factura SAT (número)</label>
+                <input type="text" id="facturaSat">
+
+                <label for="cartaPorte">Carta Porte (número)</label>
+                <input type="text" id="cartaPorte">
+            </div>
+
+            <br>
+            <label for="notasCosecha">Notas</label>
+            <textarea id="notasCosecha" rows="3"></textarea>
+
+            <label for="fotosCosecha">Fotos / Videos (opcional)</label>
+            <input type="file" id="fotosCosecha" accept="image/*,video/*" multiple capture="camera">
+
+            <div id="previewCosecha" style="margin-top:10px; display:flex; flex-wrap:wrap; gap:10px;"></div>
+            
+            <div id="resumenTotales" style="margin:20px 0; font-size:1.3em; text-align:center; background:#f8f9fa; padding:15px; border-radius:8px;">
+                <strong>Total kilos: <span id="totalKilosGrande">0.00</span> kg</strong><br>
+                <div id="detalleKilosCategoria" style="margin:10px 0; font-size:1.1em;"></div>
+                <strong>Monto total: $<span id="montoGrande">0.00</span></strong><br>
+                <strong>Gastos totales: $<span id="gastosTotal">0.00</span></strong><br>
+<!--                <strong>Neto: $<span id="netoGrande">0.00</span></strong> -->
+            </div>
+
+            <button type="submit" style="margin-top:30px; background:#27ae60; color:white; padding:15px; border:none; border-radius:6px; width:100%; font-size:1.4em;">
+                Guardar cosecha
+            </button>
+        </form>
+    </div>
+
+
+
+
+
+
+
+<!-- ************************************************************* COMERCIAL -->
+    <div id="section-comercial" class="section">
+        <button onclick="regresarDashboard()" style="background:#7f8c8d; color:white; padding:10px 20px; border:none; border-radius:6px; margin-bottom:20px; cursor:pointer;">
+        ← Regresar al Menú Principal
+        </button>
+        <h2>Información Comercial</h2>
+        <p>En desarrollo...</p>
+    </div>
+
+
+
+
+
+
+<!-- ******************************************************************* FIN -->
+  <script>
+    const API_URL = 'https://tintal.mx/estanques/api/';
+
+    // IndexedDB - Inicialización
+    let db;
+    const dbRequest = indexedDB.open('TintalDB', 1);
+
+    dbRequest.onupgradeneeded = function(event) {
+        db = event.target.result;
+        if (!db.objectStoreNames.contains('registros')) {
+            db.createObjectStore('registros', { autoIncrement: true });
+        }
+    };
+
+    dbRequest.onsuccess = function(event) {
+        db = event.target.result;
+        console.log("IndexedDB abierta OK");
+    };
+
+    dbRequest.onerror = function(event) {
+        console.error("Error al abrir IndexedDB:", event.target.error);
+        alert("No se pudo abrir la base de datos local");
+    };
+
+
+    // Al cargar la página, ocultar TODAS las secciones y el dashboard por defecto
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.getElementById('dashboard').style.display = 'none';
+
+    // Estado conexión
+    function updateStatus() {
+      const el = document.getElementById('status');
+      el.textContent = navigator.onLine ? 'Online' : 'Offline';
+      el.className = navigator.onLine ? 'online' : 'offline';
+    }
+    window.addEventListener('online', updateStatus);
+    window.addEventListener('offline', updateStatus);
+    updateStatus();
+
+    // Login
+    document.getElementById('loginForm').addEventListener('submit', async e => {
+      e.preventDefault();
+      console.log("=== INICIO LOGIN ===");
+      console.log("URL que se va a llamar:", API_URL + 'login.php');
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      console.log("Datos enviados:", {email, password: "***"}); // no mostramos la contraseña real
+
+      try {
+        const resp = await fetch(API_URL + 'login.php', {
+          method: 'POST',
+          mode: 'cors',
+          credentials: 'omit',
+          headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+          },
+          body: JSON.stringify({ email, password })
+        });
+        console.log("Fetch completado - Status:", resp.status);
+        console.log("Content-Type recibido:", resp.headers.get('Content-Type'));
+        const texto = await resp.text();
+        console.log("Texto crudo recibido:", texto);
+
+        let data;
+        try {
+          data = JSON.parse(texto);
+          console.log("JSON parseado OK:", data);
+        } catch (parseErr) {
+          console.error("Error al parsear JSON:", parseErr);
+          alert("El servidor devolvió algo inválido:\n" + texto.substring(0, 300));
+          return;
+        }
+
+        if (data.success) {
+          console.log("Login exitoso:", data);
+          localStorage.setItem('user', JSON.stringify(data));
+          document.getElementById('loginForm').style.display = 'none';
+          document.getElementById('dashboard').style.display = 'block';
+          document.getElementById('userWelcome').textContent = `Bienvenido,   ${data.rol.toUpperCase()}`;
+          updateStatus();
+        } else {
+          console.log("Error del servidor:", data.error);
+          alert(data.error || "Error desconocido");
+        }
+      } catch (err) {
+        console.error("Error completo en fetch:", err);
+        alert("Error al conectar: " + err.message + "\n\nRevisa consola para más detalles.");
+      }
+      console.log("=== FIN LOGIN ===");
+    });
+
+    function mostrarSeccion(seccion) {
+        console.log("Abriendo sección:", seccion);
+
+        // Oculta todo
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById('dashboard').style.display = 'none';
+
+        // Muestra la sección elegida
+        const sectionEl = document.getElementById(`section-${seccion}`);
+        if (sectionEl) {
+            sectionEl.classList.add('active');
+            history.pushState({ seccion }, '', `#${seccion}`);
+
+            // Acciones específicas por sección
+            if (seccion === 'ciclos') {
+                refrescarCiclos(); // carga ciclos
+            } else if (seccion === 'captura') {
+                cargarEstanquesParaCaptura();
+                cargarVariables();       // carga variables
+            } else if (seccion === 'biometrias') {
+                cargarCiclosBiometria();
+            } else if (seccion === 'cosechas') {
+                cargarCiclosCosecha();
+                cargarClientes();
+            }
+                
+            // Puedes agregar más secciones aquí cuando las desarrolles
+        } else {
+            console.error("Sección no encontrada:", `section-${seccion}`);
+            alert("Sección no implementada aún: " + seccion);
+        }
+    }
+
+
+
+    function cerrarSesión() {
+      if (confirm("¿Cerrar sesión?")) {
+        localStorage.removeItem('user');
+        // Limpiar visualmente antes de recargar
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        document.getElementById('dashboard').style.display = 'none';
+        document.getElementById('loginForm').style.display = 'block';
+        location.reload();
+      }
+    }
+
+    // Carga inicial
+    if (localStorage.getItem('user')) {
+      document.getElementById('loginForm').style.display = 'none';
+      document.getElementById('dashboard').style.display = 'block';
+      const user = JSON.parse(localStorage.getItem('user'));
+      document.getElementById('userWelcome').textContent = `Bienvenido, ${user.rol.toUpperCase()}`;
+      updateStatus();
+    } else {
+      document.getElementById('loginForm').style.display = 'block';
+      document.getElementById('dashboard').style.display = 'none';
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    }
+
+    function regresarDashboard() {
+        // Oculta la sección actual
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        // Muestra el dashboard
+        document.getElementById('dashboard').style.display = 'block';
+    }
+
+    // Evitar que flecha atrás regrese al login
+    window.addEventListener('popstate', function(event) {
+        // Si hay sesión activa, fuerza volver al dashboard
+        if (localStorage.getItem('user')) {
+        document.getElementById('loginForm').style.display = 'none';
+        document.getElementById('dashboard').style.display = 'block';
+        document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+        history.pushState(null, null, location.href); // evita que se vaya más atrás
+        }
+    });
+
+    // Al entrar al dashboard después del login, agregamos una entrada al historial
+    if (localStorage.getItem('user')) {
+        history.pushState(null, null, location.href);
+    }
+
+
+
+
+// *********************************************************************  CICLOS
+// Cancelar nuevo ciclo
+    function cancelarNuevoCiclo() {
+      document.getElementById('formNuevoCiclo').style.display = 'none';
+      document.getElementById('listaCiclos').style.display = 'block';
+    }
+
+// Guardar nuevo ciclo (por ahora solo alert, luego lo conectamos a API)
+    document.getElementById('guardarCiclo').addEventListener('click', function() {
+      const estanque = document.getElementById('estanqueNuevo').value;
+      const fecha = document.getElementById('fechaSiembra').value;
+      const organismos = document.getElementById('organismos').value;
+      const talla = document.getElementById('tallaInicial').value;
+
+      if (!estanque || !fecha || !organismos || !talla) {
+        alert("Completa todos los campos obligatorios");
+        return;
+      }
+
+      alert("Ciclo iniciado:\nEstanque: " + estanque + "\nFecha: " + fecha + "\nOrganismos: " + organismos + "\nTalla inicial: " + talla + " cm");
+
+      // Más adelante: enviar a API /api/iniciar_ciclo.php
+      cancelarNuevoCiclo(); // cierra el form
+    });
+    
+// Nuevo ciclo
+    document.getElementById('guardarCiclo').addEventListener('click', async function() {
+        console.log("=== INICIO GUARDAR CICLO ===");
+
+        const estanqueJSON = document.getElementById('estanqueNuevo').value;
+        const fecha_siembra = document.getElementById('fechaSiembra').value;
+        const cantidad_organismos_sembrados = document.getElementById('organismos').value.trim();
+        const talla_organismos_sembrados = document.getElementById('tallaInicial').value.trim();
+        const origen_organismos = document.getElementById('origen').value;
+        const notas = document.getElementById('notasCiclo').value.trim();
+
+        if (!estanqueJSON || !fecha_siembra || !cantidad_organismos_sembrados || !talla_organismos_sembrados || !origen_organismos) {
+            alert("Completa todos los campos obligatorios");
+            return;
+        }
+
+        let estanqueData;
+        try {
+            estanqueData = JSON.parse(estanqueJSON);
+        } catch (err) {
+            alert("Error: El estanque seleccionado no es válido");
+            return;
+        }
+
+        const cicloData = {
+            id_estanque: estanqueData.id_estanque,
+            fecha_siembra: fecha_siembra,                // ← corregido: usa fecha_siembra
+            cantidad_organismos_sembrados: cantidad_organismos_sembrados,
+            talla_organismos_sembrados: talla_organismos_sembrados,
+            origen_organismos: origen_organismos,
+            notas,
+            id_proveedor: origen_organismos === 'comprado' ? document.getElementById('proveedor').value : null
+        };
+
+        console.log("Enviando a API:", cicloData);
+
+        try {
+            const resp = await fetch(API_URL + 'iniciar_ciclo.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(cicloData)
+            });
+
+            console.log("Status API:", resp.status);
+
+            const texto = await resp.text();
+            console.log("Respuesta API:", texto);
+
+            const data = JSON.parse(texto);
+
+            if (data.success) {
+                alert("Ciclo iniciado correctamente.\nID: " + data.id_ciclo);
+                cancelarNuevoCiclo();
+                refrescarCiclos();
+            } else {
+                alert("Error al guardar: " + data.error);
+            }
+        } catch (err) {
+            console.error("Error en fetch:", err);
+            alert("Error de conexión: " + err.message);
+        }
+    });
+
+    document.getElementById('btnNuevoCiclo').addEventListener('click', function() {
+        document.getElementById('formNuevoCiclo').style.display = 'block';
+        document.getElementById('listaCiclos').style.display = 'none';
+  
+        // Cargar los estanques justo al abrir el form
+        cargarEstanquesNuevo();
+    });
+
+// Cargar estanques disponibles en el select de nuevo ciclo
+    async function cargarEstanquesNuevo() {
+      try {
+        console.log("Cargando estanques para nuevo ciclo...");
+        const resp = await fetch(API_URL + 'listar_estanques.php');
+        const texto = await resp.text();
+        console.log("Texto estanques nuevo:", texto.substring(0, 300));
+
+        const data = JSON.parse(texto);
+        console.log("Estanques parseados:", data.length);
+
+        const select = document.getElementById('estanqueNuevo');
+        select.innerHTML = '<option value="">Selecciona estanque</option>';
+
+        data.forEach(item => {
+          const opt = document.createElement('option');
+          opt.value = JSON.stringify({ id_estanque: item.id_estanque, id_ciclo: item.id_ciclo });
+          opt.text = `${item.numero_estanque} - Ciclo: ${item.nombre_ciclo || 'Sin ciclo activo'}`;
+          select.add(opt);
+        });
+
+        console.log("Select de nuevo ciclo poblado con", select.options.length - 1, "estanques");
+      } catch (err) {
+        console.error("Error al cargar estanques para nuevo ciclo:", err);
+        alert("No se pudieron cargar los estanques. Revisa conexión o API.");
+      }
+    }
+
+// Refrescar tabla de ciclos desde la API
+    async function refrescarCiclos() {
+        console.log("Refrescando lista de ciclos...");
+
+        const tbody = document.getElementById('tablaCiclos');
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px;">Cargando ciclos...</td></tr>';
+
+        try {
+            const resp = await fetch(API_URL + 'listar_ciclos.php');
+            console.log("Status de listar_ciclos:", resp.status);
+
+            const texto = await resp.text();
+            console.log("Texto crudo ciclos:", texto.substring(0, 300));
+
+            const data = JSON.parse(texto);
+
+            tbody.innerHTML = '';
+
+            if (!Array.isArray(data) || data.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px;">No hay ciclos registrados</td></tr>';
+                return;
+            }
+
+            data.forEach(ciclo => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td style="padding:10px; border:1px solid #ddd;">${ciclo.nombre_ciclo || 'Sin nombre'}</td>
+                    <td style="padding:10px; border:1px solid #ddd;">${ciclo.numero_estanque || 'N/A'}</td>
+                    <td style="padding:10px; border:1px solid #ddd;">${ciclo.fecha_siembra || 'N/A'}</td>
+                    <td style="padding:10px; border:1px solid #ddd;">${ciclo.cantidad_organismos_sembrados || 'N/A'}</td>
+                    <td style="padding:10px; border:1px solid #ddd;">${ciclo.talla_organismos_sembrados ? ciclo.talla_organismos_sembrados + ' g' : 'N/A'}</td>
+                    
+                    <td style="padding:10px; border:1px solid #ddd;">${ciclo.estado || 'activo'}</td>
+                    
+                    <td style="padding:10px; border:1px solid #ddd;">
+                        ${ciclo.origen_organismos === 'comprado' 
+                        ? (ciclo.nombre_corto || 'Proveedor no especificado') 
+                        : (ciclo.origen_organismos === 'propia' ? 'Producción propia' : 'Otro')}
+                    </td>
+                    
+                    
+                    <td style="padding:10px; border:1px solid #ddd;">
+
+                    <button onclick="verCiclo(${ciclo.id_ciclo})">Ver</button>
+                
+                    ${ciclo.estado === 'activo' ? `<button onclick="cerrarCiclo(${ciclo.id_ciclo})" style="background:#c0392b; color:white; margin-left:8px;">Cerrar</button>` : ''}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+
+            console.log("Tabla actualizada con", data.length, "ciclos");
+        } catch (err) {
+            console.error("Error al refrescar ciclos:", err);
+            tbody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:20px; color:red;">Error al cargar ciclos</td></tr>';
+        }
+    }
+
+    document.getElementById('origen').addEventListener('change', function() {
+        const proveedorGroup = document.getElementById('proveedorGroup');
+        if (this.value === 'comprado') {
+            proveedorGroup.style.display = 'block';
+            cargarProveedores(); // carga la lista
+        } else {
+            proveedorGroup.style.display = 'none';
+            document.getElementById('proveedor').value = ''; // limpia selección
+        }
+    });
+
+    async function cargarProveedores() {
+        console.log("Cargando proveedores...");
+
+        try {
+            const resp = await fetch(API_URL + 'listar_proveedores.php');
+            const texto = await resp.text();
+            console.log("Texto proveedores:", texto.substring(0, 300));
+
+            const data = JSON.parse(texto);
+
+            const select = document.getElementById('proveedor');
+            select.innerHTML = '<option value="">Selecciona proveedor</option>';
+
+            data.forEach(prov => {
+                const opt = document.createElement('option');
+                opt.value = prov.id_proveedor;
+                opt.text = prov.nombre_corto;
+                select.add(opt);
+            });
+
+            console.log("Proveedores cargados:", data.length);
+        } catch (err) {
+            console.error("Error al cargar proveedores:", err);
+            alert("No se pudieron cargar los proveedores");
+        }
+    }
+
+
+
+
+
+// ******************************************************   CAPTURA DE VARIABLES
+// INICIA LA CAPTURA DE VARIABLES
+    
+    async function cargarEstanquesParaCaptura() {
+        console.log("Cargando estanques para captura...");
+        try {
+            const resp = await fetch(API_URL + 'listar_estanques.php');
+            const data = await resp.json();
+            const select = document.getElementById('estanque');
+            select.innerHTML = '<option value="">Selecciona estanque</option>';
+            data.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = JSON.stringify({ id_estanque: item.id_estanque, id_ciclo: item.id_ciclo });
+                opt.text = `${item.numero_estanque} - Ciclo: ${item.nombre_ciclo || 'Sin ciclo activo'}`;
+                select.add(opt);
+            });
+        } catch (err) {
+            console.error("Error al cargar estanques:", err);
+        }
+    }
+
+// Cargar variables (como antes)
+    async function cargarVariables() {
+        try {
+            const resp = await fetch(API_URL + 'listar_variables.php');
+            const data = await resp.json();
+            const select = document.getElementById('variable');
+            select.innerHTML = '<option value="">Selecciona variable</option>';
+            data.forEach(item => {
+                const opt = document.createElement('option');
+                opt.value = JSON.stringify({ id_variable: item.id_variable, tipo_dato: item.tipo_dato });
+                opt.text = `${item.nombre_corto} (${item.unidades || ''})`;
+                select.add(opt);
+            });
+        } catch (err) {
+            console.error("Error al cargar variables:", err);
+        }
+    }
+
+    document.getElementById('foto').addEventListener('change', function() {
+        const container = document.getElementById('previewContainer');
+        container.innerHTML = ''; // Limpia previas
+
+        for (let file of this.files) {
+            const url = URL.createObjectURL(file);
+            let elem;
+
+            if (file.type.startsWith('image/')) {
+                elem = document.createElement('img');
+                elem.src = url;
+                elem.style = 'max-width:200px; margin:5px; border-radius:8px;';
+            } else if (file.type.startsWith('video/')) {
+                elem = document.createElement('video');
+                elem.src = url;
+                elem.controls = true;
+                elem.style = 'max-width:200px; margin:5px; border-radius:8px;';
+            }
+
+            if (elem) container.appendChild(elem);
+        }
+    });
+
+// Listener completo del formulario de captura
+    document.getElementById('capturaForm').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        console.log("=== INICIO CAPTURA ===");
+
+        // 1. Leer datos del formulario
+        const estanqueJSON = document.getElementById('estanque').value;
+        const variableJSON = document.getElementById('variable').value;
+        const valor = document.getElementById('valor').value.trim();
+        const notas = document.getElementById('notas').value.trim();
+        const fotosFiles = document.getElementById('foto').files; // array si multiple
+
+        if (!estanqueJSON || !variableJSON || !valor) {
+            alert("Completa estanque, variable y valor");
+            return;
+        }
+
+        const estanqueData = JSON.parse(estanqueJSON);
+        const variableData = JSON.parse(variableJSON);
+
+        // 2. Preparar FormData (para enviar archivos)
+        const formData = new FormData();
+        formData.append('id_estanque', estanqueData.id_estanque);
+        formData.append('id_ciclo', estanqueData.id_ciclo || null);
+        formData.append('fecha_medicion', new Date().toISOString());
+        formData.append('id_usuario', JSON.parse(localStorage.getItem('user')).id_usuario);
+        formData.append('id_variable', variableData.id_variable);
+        formData.append('tipo_dato', variableData.tipo_dato);
+        formData.append('valor', valor);
+        formData.append('notas', notas);
+
+        // Adjuntar múltiples fotos/videos
+        for (let file of fotosFiles) {
+            formData.append('fotos[]', file);
+        }
+
+        console.log("FormData preparado para envío");
+
+        // 3. Enviar al servidor
+        try {
+            const resp = await fetch(API_URL + 'insertar_movimiento.php', {
+                method: 'POST',
+                body: formData  // FormData maneja Content-Type multipart automáticamente
+            });
+
+            const texto = await resp.text();
+            console.log("Status:", resp.status);
+            console.log("Respuesta completa:", texto);
+
+            let data;
+            try {
+                data = JSON.parse(texto);
+            } catch (parseErr) {
+                console.error("Error parseando respuesta:", parseErr, texto);
+                    alert("El servidor devolvió una respuesta inválida");
+                    return;
+            }
+
+            if (data.success) {
+                alert('Captura guardada correctamente');
+                e.target.reset();
+                // Limpia vista previa si la tienes
+                document.getElementById('previewContainer').innerHTML = '';
+            } else {
+                alert("Error al guardar: " + (data.error || "Respuesta desconocida"));
+            }
+        } catch (err) {
+            console.error("Error en fetch:", err);
+            alert("Error de conexión: " + err.message);
+        }
+    });
+
+// Vista previa de archivos adjuntos (opcional, pero muy útil)
+    document.getElementById('foto').addEventListener('change', function() {
+        const container = document.getElementById('previewContainer');
+        if (!container) return;
+        container.innerHTML = '';
+
+        for (let file of this.files) {
+            const url = URL.createObjectURL(file);
+            let elem;
+
+            if (file.type.startsWith('image/')) {
+                elem = document.createElement('img');
+                elem.src = url;
+            } else if (file.type.startsWith('video/')) {
+                elem = document.createElement('video');
+                elem.src = url;
+                elem.controls = true;
+            }
+
+            if (elem) {
+                elem.style = 'max-width:150px; margin:5px; border-radius:6px;';
+                container.appendChild(elem);
+            }
+        }
+    });
+
+// Sincronizar datos pendientes con el servidor
+    async function syncData() {
+        console.log("=== syncData iniciado ===");
+        console.log("Estado de conexión:", navigator.onLine ? "Online" : "Offline");
+
+        if (!navigator.onLine || !db) {
+            console.log("No se sincroniza (offline o DB no lista)");
+            return;
+        }
+
+        // 1. Leer TODAS las claves de pendientes (más eficiente)
+        let pendientesKeys = [];
+        try {
+            const txRead = db.transaction('registros', 'readonly');
+            const storeRead = txRead.objectStore('registros');
+            const allKeys = await new Promise((resolve, reject) => {
+                const req = storeRead.getAllKeys();
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+
+            // Filtrar solo pendientes (necesitamos leer uno por uno para verificar sincronizado)
+            for (const key of allKeys) {
+                const txCheck = db.transaction('registros', 'readonly');
+                const storeCheck = txCheck.objectStore('registros');
+                const reg = await new Promise((resolve, reject) => {
+                    const req = storeCheck.get(key);
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+                if (reg && !reg.sincronizado) {
+                    pendientesKeys.push(key);
+                }
+            }
+
+            console.log("Pendientes encontrados (por clave):", pendientesKeys.length);
+        } catch (err) {
+            console.error("Error al leer claves pendientes:", err);
+            return;
+        }
+
+        if (pendientesKeys.length === 0) {
+            console.log("No hay pendientes");
+            return;
+        }
+
+        // 2. Procesar uno por uno usando la clave
+        for (const key of pendientesKeys) {
+            // Leer el registro actual (fresco)
+            let reg;
+            try {
+                const txRead = db.transaction('registros', 'readonly');
+                const storeRead = txRead.objectStore('registros');
+                reg = await new Promise((resolve, reject) => {
+                    const req = storeRead.get(key);
+                    req.onsuccess = () => resolve(req.result);
+                    req.onerror = () => reject(req.error);
+                });
+            } catch (err) {
+                console.error("Error al leer registro para envío:", err);
+                continue;
+            }
+
+            if (!reg || reg.sincronizado) continue; // Por si cambió mientras tanto
+
+            console.log("Enviando registro:", reg);
+
+            try {
+                const resp = await fetch(API_URL + 'insertar_movimiento.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify(reg)
+                });
+
+                const texto = await resp.text();
+                console.log("Respuesta sync:", texto);
+
+                let data;
+                try {
+                    data = JSON.parse(texto);
+                } catch (parseErr) {
+                    console.error("Error parseando respuesta:", parseErr, texto);
+                    continue;
+                }
+
+                if (data.success) {
+                    console.log("Éxito → marcando sincronizado");
+
+                    // Actualizar por clave (más seguro)
+                    await new Promise((resolve, reject) => {
+                        const txUpdate = db.transaction('registros', 'readwrite');
+                        const storeUpdate = txUpdate.objectStore('registros');
+                        reg.sincronizado = true;
+                        const putReq = storeUpdate.put(reg, key); // Usamos la clave original
+                        putReq.onsuccess = () => {
+                            console.log("Marcado OK (clave:", key, ")");
+                            resolve();
+                        };
+                        putReq.onerror = err => {
+                            console.error("Error al marcar (clave:", key, "):", err);
+                            reject(err);
+                        };
+                        txUpdate.oncomplete = () => console.log("Transacción update completa");
+                    });
+                } else {
+                    console.log("Error servidor:", data.error);
+                }
+            } catch (fetchErr) {
+                console.error("Error en fetch sync:", fetchErr);
+            }
+        }
+
+        console.log("=== Fin syncData ===");
+    }
+
+
+
+
+
+// **************************************************************     BIOMETRIAS
+// Variables globales para el muestreo actual
+    let biometriaActual = {
+        pesos: [],           // array de pesos
+        atarrayaActual: 1,
+        ciclo: null
+    };
+
+// Cargar ciclos al entrar a biometrías
+    async function cargarCiclosBiometria() {
+        try {
+            const resp = await fetch(API_URL + 'listar_ciclos.php');
+            const data = await resp.json();
+
+            const select = document.getElementById('cicloBiometria');
+            select.innerHTML = '<option value="">Selecciona ciclo activo (o general)</option>';
+            select.innerHTML += '<option value="general">Muestreo general (sin ciclo)</option>';
+
+            data.forEach(ciclo => {
+                const opt = document.createElement('option');
+                opt.value = JSON.stringify({ id_ciclo: ciclo.id_ciclo, id_estanque: ciclo.id_estanque });
+                opt.text = `${ciclo.nombre_ciclo || 'Sin nombre'} - ${ciclo.numero_estanque}`;
+                select.add(opt);
+            });
+        } catch (err) {
+            console.error("Error al cargar ciclos:", err);
+        }
+    }
+
+// Actualizar resumen en vivo
+    function actualizarResumenBiometria() {
+        const pesos = biometriaActual.pesos.map(p => p.peso).filter(p => p > 0);
+        const total = pesos.length;
+        const promedio = total > 0 ? (pesos.reduce((a, b) => a + b, 0) / total).toFixed(2) : 0;
+        const min = total > 0 ? Math.min(...pesos).toFixed(2) : 0;
+        const max = total > 0 ? Math.max(...pesos).toFixed(2) : 0;
+
+        document.getElementById('atarrayaActual').textContent = biometriaActual.atarrayaActual;
+        document.getElementById('totalPeces').textContent = total;
+        document.getElementById('pesoPromedio').textContent = promedio + ' g';
+        document.getElementById('pesoMin').textContent = min + ' g';
+        document.getElementById('pesoMax').textContent = max + ' g';
+    }
+
+// Guardar peso actual
+    document.getElementById('guardarPesoBtn').addEventListener('click', () => {
+        const pesoInput = document.getElementById('pesoActual');
+        const peso = parseFloat(pesoInput.value) || 0;
+
+        if (peso > 0) {
+            biometriaActual.pesos.push({
+                atarraya: biometriaActual.atarrayaActual,
+                peso: peso
+            });
+            pesoInput.value = '';
+            actualizarResumenBiometria();
+            pesoInput.focus(); // vuelve al campo para el siguiente pez
+        } else {
+            alert("Ingresa un peso válido");
+        }
+    });
+
+// Siguiente atarraya
+    document.getElementById('siguienteAtarrayaBtn').addEventListener('click', () => {
+        biometriaActual.atarrayaActual++;
+        actualizarResumenBiometria();
+    });
+
+// Submit del formulario
+    document.getElementById('biometriaForm').addEventListener('submit', async e => {
+        e.preventDefault();
+
+        const cicloJSON = document.getElementById('cicloBiometria').value;
+        const diametro = document.getElementById('diametroAtarraya').value;
+        const notas = document.getElementById('notasBiometria').value;
+        const fotos = document.getElementById('fotosBiometria').files;
+
+        if (!cicloJSON || !diametro) {
+            alert("Selecciona ciclo y diámetro de atarraya");
+            return;
+        }
+
+        const cicloData = JSON.parse(cicloJSON);
+        const formData = new FormData();
+        formData.append('id_ciclo', cicloData.id_ciclo || '');
+        formData.append('id_estanque', cicloData.id_estanque || '');
+        formData.append('id_usuario', JSON.parse(localStorage.getItem('user')).id_usuario);
+        formData.append('diametro_atarraya', diametro);
+        formData.append('pesos_json', JSON.stringify(biometriaActual.pesos));
+        formData.append('notas', notas);
+
+        for (let file of fotos) {
+            formData.append('fotos[]', file);
+        }
+
+        try {
+            const resp = await fetch(API_URL + 'insertar_biometria.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await resp.json();
+
+            if (data.success) {
+                alert('Biometría guardada correctamente');
+                e.target.reset();
+                biometriaActual = { pesos: [], atarrayaActual: 1, ciclo: null };
+                actualizarResumenBiometria();
+            } else {
+                alert("Error: " + data.error);
+            }
+        } catch (err) {
+            console.error(err);
+            alert("Error de conexión");
+        }
+    });
+
+
+
+
+
+
+//********************************************************************* COSECHAS
+
+// Variables globales para ciclos involucrados
+    let factura = false;
+    let totalGastos = 0.0;
+    let totalKilos = 0.0;
+    let montoTotal = 0.0;
+    let ciclosInvolucrados = []; // array de objetos {id_ciclo, id_estanque, kilosPorCategoria: {chica: 0, mediana: 0, grande: 0}, cerrado: 0, secado: 0, notas: '', otrog: 0}
+    let clasificacionActual = []; // array de {categoria, min_gramos, max_gramos, precio}
+    let gastos = []; // array de {concepto, unidad, cantidad, importeUnitario, total}
+
+// Toggle modo Factura
+    document.addEventListener('DOMContentLoaded', function() {
+        const checkbox = document.getElementById('conFactura');
+        const seccionFactura = document.getElementById('seccionFactura');
+        if (checkbox && seccionFactura) {
+            seccionFactura.style.display = 'none';
+            checkbox.addEventListener('change', function() {
+            seccionFactura.style.display = this.checked ? 'block' : 'none';
+            factura =this.checked;
+            console.log('Modo Factura:', this.checked ? 'activado' : 'desactivado');
+            });
+        }
+    });
+
+
+// Vista previa fotos
+    document.getElementById('fotosCosecha')?.addEventListener('change', function() {
+        const container = document.getElementById('previewCosecha');
+        container.innerHTML = '';
+        for (let file of this.files) {
+            const url = URL.createObjectURL(file);
+            let elem = file.type.startsWith('image/') ? document.createElement('img') : document.createElement('video');
+            elem.src = url;
+            if (elem.tagName === 'VIDEO') elem.controls = true;
+            elem.style = 'max-width:150px; margin:5px; border-radius:6px;';
+            container.appendChild(elem);
+        }
+    });
+
+
+// Cargar ciclos activos para cosechas
+    async function cargarCiclosCosecha() {
+        try {
+            const resp = await fetch(API_URL + 'listar_ciclos_activos.php');
+            const data = await resp.json();
+            window.ciclosDisponibles = data;
+        } catch (err) {
+            console.error("Error al cargar ciclos para cosechas:", err);
+        }
+    }
+
+
+// Generar opciones de ciclos para select
+    function generarOpcionesCiclos(select) {
+        select.innerHTML = '<option value="">Selecciona ciclo/estanque</option>';
+        window.ciclosDisponibles.forEach(ciclo => {
+            const opt = document.createElement('option');
+            opt.value = JSON.stringify({ id_ciclo: ciclo.id_ciclo, id_estanque: ciclo.id_estanque });
+            opt.text = `${ciclo.nombre_ciclo || 'Sin nombre'} - ${ciclo.numero_estanque}`;
+            select.add(opt);
+        });
+    }
+
+
+// Agregar fila de ciclo
+    document.getElementById('agregarCicloBtn').addEventListener('click', function() {
+        const container = document.getElementById('ciclosContainer');
+        const index = ciclosInvolucrados.length;
+        const div = document.createElement('div');
+        div.className = 'ciclo-fila';
+        div.style = 'border:1px solid #ddd; padding:15px; margin-bottom:15px; border-radius:8px; background:#f9f9f9;';
+
+        div.innerHTML = `
+            <label>Ciclo / Estanque</label>
+            <select class="cicloSelect" data-index="${index}" required>
+                <option value="">Selecciona</option>
+            </select>
+            <div class="kilosPorCategoria" style="margin-top:10px;"></div>
+            <label for="notasCiclo_${index}">Notas</label>
+            <textarea class="notasCiclo" id="notasCiclo_${index}" rows="2"></textarea>
+            <button type="button" class="eliminarCicloBtn" data-index="${index}" style="background:#c0392b; color:white; margin-top:10px; padding:8px 15px; border:none; border-radius:6px;">
+                Eliminar ciclo
+            </button>
+        `;
+        container.appendChild(div);
+
+// Cargar opciones de ciclos en el select nuevo
+        const select = div.querySelector('.cicloSelect');
+        generarOpcionesCiclos(select);
+
+// Generar inputs de kilos por categoría (según clasificación actual)
+        const kilosDiv = div.querySelector('.kilosPorCategoria');
+        const categorias = document.querySelectorAll('#tablaClasificacion tbody tr');
+        categorias.forEach(tr => {
+            const cat = tr.querySelector('td:first-child').textContent.trim().toLowerCase();
+            const label = document.createElement('label');
+            label.textContent = `Kilos ${cat.charAt(0).toUpperCase() + cat.slice(1)}`;
+            label.style = 'display:block; margin:5px 0;';
+            const input = document.createElement('input');
+            input.type = 'number';
+            input.step = '0.01';
+            input.min = '0';
+            input.placeholder = `Kilos ${cat}`;
+            input.className = 'kilosCategoria';
+            input.dataset.categoria = cat;
+            input.dataset.index = index;
+            label.appendChild(input);
+            kilosDiv.appendChild(label);
+        });
+
+// Guardar en array
+        ciclosInvolucrados.push({
+            id_ciclo: null,
+            kilosPorCategoria: {},
+            notas: ''
+        });
+
+// Actualizar al cambiar select
+        select.addEventListener('change', function() {
+            const data = JSON.parse(this.value || '{}');
+            ciclosInvolucrados[index].id_ciclo = data.id_ciclo || null;
+        });
+
+// Notas
+        div.querySelector('.notasCiclo').addEventListener('input', function() {
+            ciclosInvolucrados[index].notas = this.value;
+        });
+
+// Kilos por categoría
+        div.querySelectorAll('.kilosCategoria').forEach(input => {
+            input.addEventListener('input', function() {
+                const cat = this.dataset.categoria;
+                ciclosInvolucrados[index].kilosPorCategoria[cat] = parseFloat(this.value) || 0;
+                calcularTotalesCiclos();
+            });
+        });
+
+// Eliminar fila
+        div.querySelector('.eliminarCicloBtn').addEventListener('click', function() {
+            ciclosInvolucrados.splice(index, 1);
+            div.remove();
+        });
+        calcularTotalesCiclos();
+    });
+
+
+// Cargar clientes
+    async function cargarClientes() {
+        try {
+            const resp = await fetch(API_URL + 'listar_clientes.php');
+            const data = await resp.json();
+            const select = document.getElementById('cliente');
+            select.innerHTML = '<option value="">Selecciona cliente</option>';
+            data.forEach(cliente => {
+                const opt = document.createElement('option');
+                opt.value = cliente.id_cliente;
+                opt.text = cliente.nombre;
+                select.add(opt);
+            });
+        } catch (err) {
+            console.error("Error al cargar clientes:", err);
+        }
+    }
+
+
+// Submit
+    document.getElementById('cosechaForm').addEventListener('submit', async e => {
+        e.preventDefault();
+
+        const productoTipo = document.getElementById('productoTipo').value;
+        const id_cliente = document.getElementById('cliente').value;
+        const fecha = document.getElementById('fechaCosecha').value;
+        const notas = document.getElementById('notasCosecha').value;
+        const fotos = document.getElementById('fotosCosecha').files;
+        if (!fecha || !id_cliente || !productoTipo) {
+            alert("Completa fecha, cliente y tipo de producto");
+            return;
+        }
+        const formData = new FormData();
+        formData.append('con_factura', factura ? 'si' : 'no');
+        formData.append('producto_tipo', productoTipo);
+        formData.append('id_cliente', id_cliente);
+        formData.append('fecha', fecha);
+        formData.append('notas', notas);
+        formData.append('totalGastos', totalGastos);
+        formData.append('totalKilos', totalKilos);
+        formData.append('montoTotal', montoTotal);
+
+
+
+  // Fotos
+        for (let file of fotos) {
+            formData.append('fotos[]', file);
+        }
+
+
+  // Con FACTURA
+        if (factura) {
+            const transporte = document.getElementById('transporte').value;
+            const facturaSat = document.getElementById('facturaSat').value;
+            const cartaPorte = document.getElementById('cartaPorte').value;
+            formData.append('transporte', transporte);
+            formData.append('factura_sat', facturaSat);
+            formData.append('carta_porte', cartaPorte);
+        }
+
+
+// Clasificación
+        formData.append('clasificacion_json', JSON.stringify(clasificacionActual));
+
+
+// Ciclos involucrados
+        formData.append('ciclos_json', JSON.stringify(ciclosInvolucrados));
+
+
+// Gastos
+        formData.append('gastos_json', JSON.stringify(gastos));
+
+
+
+        console.log("formData", Object.fromEntries(formData));
+
+        console.log("formData:", formData)
+        try {
+            const resp = await fetch(API_URL + 'insertar_cosecha.php', {
+                method: 'POST',
+                body: formData
+            });
+
+            const data = await resp.json();
+
+            if (data.success) {
+                alert('Cosecha guardada correctamente (ID: ' + data.id_cosecha + ')');
+                e.target.reset();
+// Limpiar variables globales
+                clasificacionActual = [];
+                ciclosInvolucrados = [];
+                gastos = [];
+//                document.getElementById('modoGrande').checked = false;
+//                document.getElementById('seccionGrande').style.display = 'none';
+            } else {
+                alert("Error: " + data.error);
+            }
+        } catch (err) {
+            console.error(err);
+            alert("Error de conexión");
+        }
+    });
+
+
+
+// INICIA CLASIFICACION DE TILAPIAS
+    document.getElementById('tipoClasificacion')?.addEventListener('change', function() {
+        const tipo = this.value;
+        const wrapperTabla = document.getElementById('tablaClasificacionWrapper');
+        wrapperTabla.style.display = 'block';
+        generarTablaClasificacion(tipo);
+        actualizarKilosPorCategoriaEnCiclos();
+    });
+
+
+
+// CREA LA TABLA PARA CLASIFICAR LAS TILAPIAS
+    function generarTablaClasificacion(tipo) {
+        const tbody = document.querySelector('#tablaClasificacion tbody');
+        tbody.innerHTML = '';
+
+        clasificacionActual = []; // limpiar clasificación anterior
+
+        let categorias = [];
+
+        if (tipo === 'ninguna') {
+            categorias = [
+                {cat: 'ninguna', min: null, max: null, precio: 0},
+            ];
+        } else if (tipo === 'chica-grande') {
+            categorias = [
+                {cat: 'chica', min: null, max: 599, precio: 0},
+                {cat: 'grande', min: 600, max: null, precio: 0}
+            ];
+        } else if (tipo === 'chica-mediana-grande') {
+            categorias = [
+                {cat: 'chica', min: null, max: 549, precio: 0},
+                {cat: 'mediana', min: 550, max: 749, precio: 0},
+                {cat: 'grande', min: 750, max: null, precio: 0}
+            ];
+        }
+
+        categorias.forEach((c, index) => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+                <td>${c.cat.charAt(0).toUpperCase() + c.cat.slice(1)}</td>
+                <td><input type="number" class="minGramos" value="${c.min || ''}" ${c.min ? '' : 'readonly'} data-index="${index}"></td>
+                <td><input type="number" class="maxGramos" value="${c.max || ''}" ${c.max ? '' : 'readonly'} data-index="${index}"></td>
+                <td><input type="number" class="precioClasif" step="0.01" value="${c.precio}" data-index="${index}"></td>
+
+            `;
+            tbody.appendChild(tr);
+
+    // Guardar en array
+            clasificacionActual.push({
+                categoria: c.cat,
+                min_gramos: c.min,
+                max_gramos: c.max,
+                precio: c.precio
+            });
+
+    // Permitir edición si está en blanco
+            tr.querySelector('.minGramos').addEventListener('input', function() {
+                clasificacionActual[index].min_gramos = parseInt(this.value) || null;
+            });
+            tr.querySelector('.maxGramos').addEventListener('input', function() {
+                clasificacionActual[index].max_gramos = parseInt(this.value) || null;
+            });
+            tr.querySelector('.precioClasif').addEventListener('input', function() {
+                clasificacionActual[index].precio = parseFloat(this.value) || 0;
+            });
+
+        });
+
+    }
+
+
+
+
+
+// NO LA USO
+// Actualizar inputs de kilos en filas de ciclos cuando cambie la clasificación
+    function actualizarKilosPorCategoriaEnCiclos() {
+        const container = document.getElementById('ciclosContainer');
+        const filas = container.querySelectorAll('.ciclo-fila');
+        filas.forEach(fila => {
+            const kilosDiv = fila.querySelector('.kilosPorCategoria');
+            kilosDiv.innerHTML = '';
+            const categorias = document.querySelectorAll('#tablaClasificacion tbody tr');
+            categorias.forEach(tr => {
+                const cat = tr.querySelector('td:first-child').textContent;
+                const input = document.createElement('input');
+                input.type = 'number';
+                input.step = '0.01';
+                input.min = '0';
+                input.placeholder = `Kilos ${cat}`;
+                input.className = 'kilosCategoria';
+                input.dataset.categoria = cat.toLowerCase();
+                kilosDiv.appendChild(input);
+            });
+        });
+    }
+
+
+
+    function calcularTotalesCiclos() {
+        totalKilos = 0;
+        totalGastos = 0;
+        const totalsPorCat = {};
+        ciclosInvolucrados.forEach(ciclo => {
+            Object.keys(ciclo.kilosPorCategoria).forEach(cat => {
+                totalsPorCat[cat] = (totalsPorCat[cat] || 0) + (ciclo.kilosPorCategoria[cat] || 0);
+                totalKilos += ciclo.kilosPorCategoria[cat] || 0;
+            });
+        });
+
+// Mostrar total kilos general
+        document.getElementById('totalKilosGrande').textContent = totalKilos.toFixed(2);
+
+// Opcional: mostrar por categoría si quieres
+//        console.log('Totales por categoría:', totalsPorCat);
+        
+        const container = document.getElementById('detalleKilosCategoria');
+        container.innerHTML = '';
+
+        if (Object.keys(totalsPorCat).length > 0) {
+            Object.keys(totalsPorCat).forEach(cat => {
+                const kilos = totalsPorCat[cat];
+                if (kilos > 0) {
+                    const p = document.createElement('p');
+                    p.style = 'margin:4px 0;';
+                    p.innerHTML = `<strong>Kilos ${cat.charAt(0).toUpperCase() + cat.slice(1)}:</strong> ${kilos.toFixed(2)} kg`;
+                    container.appendChild(p);
+                }
+            });
+        }
+        
+// Actualizar monto (suma de subtotales de clasificación, si aplica)
+        montoTotal = 0;
+        clasificacionActual.forEach(clasif => {
+            const cat = clasif.categoria.toLowerCase();
+            const kilosCat = totalsPorCat[cat] || 0;
+            montoTotal += kilosCat * (clasif.precio || 0);
+        });
+        document.getElementById('montoGrande').textContent = montoTotal.toFixed(2);
+
+// Gastos
+        totalGastos = gastos.reduce((sum, g) => sum + (g.total || 0), 0);
+        document.getElementById('gastosTotal').textContent = totalGastos.toFixed(2);
+
+// Neto
+//        const neto = montoTotal - totalGastos;
+//        document.getElementById('netoGrande').textContent = neto.toFixed(2);
+
+// Log para depurar (puedes quitarlo después)
+//        console.log('Cálculo neto:', { montoTotal, totalGastos, neto });
+        
+
+    }
+
+
+// Agregar fila de gasto
+    document.getElementById('agregarGasto').addEventListener('click', function() {
+        const tbody = document.querySelector('#tablaGastos tbody');
+        const index = gastos.length;
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+            <td><input type="text" class="gastoConcepto" placeholder="Ej. Evisceradores" data-index="${index}"></td>
+            <td><input type="text" class="gastoUnidad" placeholder="Ej. jornadas" data-index="${index}"></td>
+            <td><input type="number" class="gastoCantidad" min="0" step="0.01" value="0" data-index="${index}"></td>
+            <td><input type="number" class="gastoImporte" min="0" step="0.01" value="0.00" data-index="${index}"></td>
+            <td class="gastoTotal">0.00</td>
+            <td><button type="button" class="eliminarGasto" data-index="${index}" style="background:#c0392b; color:white;">X</button></td>
+        `;
+        tbody.appendChild(tr);
+
+        gastos.push({
+            concepto: '',
+            unidad: '',
+            cantidad: 0,
+            importeUnitario: 0,
+            total: 0
+        });
+
+// Listeners para cálculo en vivo
+        const inputs = tr.querySelectorAll('input');
+        inputs.forEach(input => {
+            input.addEventListener('input', function() {
+                const row = this.closest('tr');
+                const idx = row.querySelector('input').dataset.index;
+                const concepto = row.querySelector('.gastoConcepto').value;
+                const unidad = row.querySelector('.gastoUnidad').value;
+                const cantidad = parseFloat(row.querySelector('.gastoCantidad').value) || 0;
+                const importe = parseFloat(row.querySelector('.gastoImporte').value) || 0;
+                gastos[idx].concepto = concepto;
+                gastos[idx].cantidad = cantidad;
+                gastos[idx].unidad = unidad;
+                gastos[idx].importeUnitario = importe;
+                gastos[idx].total = cantidad * importe;
+                row.querySelector('.gastoTotal').textContent = gastos[idx].total.toFixed(2);
+
+// Actualizar total gastos general
+                totalGastos = gastos.reduce((sum, g) => sum + g.total, 0);
+                document.getElementById('gastosTotal').textContent = totalGastos.toFixed(2);
+            });
+        });
+
+// Eliminar fila
+        tr.querySelector('.eliminarGasto').addEventListener('click', function() {
+            const idx = this.dataset.index;
+            gastos.splice(idx, 1);
+            tr.remove();
+
+// Re-indexar si es necesario (opcional, pero evita errores al eliminar)
+            document.querySelectorAll('#tablaGastos tbody tr').forEach((row, i) => {
+                row.querySelectorAll('input').forEach(inp => inp.dataset.index = i);
+                row.querySelector('.eliminarGasto').dataset.index = i;
+            });
+
+// Recalcular total gastos
+            totalGastos = gastos.reduce((sum, g) => sum + g.total, 0);
+            document.getElementById('gastosTotal').textContent = totalGastos.toFixed(2);
+            const monto = parseFloat(document.getElementById('montoGrande').textContent) || 0;
+
+        });
+    });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    
+  </script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+
+[17-Feb-2026 18:05:14 UTC] PHP Warning:  Undefined variable $stmt in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 91
+[17-Feb-2026 18:05:14 UTC] PHP Fatal error:  Uncaught Error: Call to a member function close() on null in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php:91
+Stack trace:
+#0 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 91
+[17-Feb-2026 18:17:23 UTC] PHP Warning:  Undefined variable $stmt in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 95
+[17-Feb-2026 18:17:23 UTC] PHP Fatal error:  Uncaught Error: Call to a member function close() on null in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php:95
+Stack trace:
+#0 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 95
+[17-Feb-2026 19:14:50 UTC] PHP Warning:  Undefined variable $stmt in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 95
+[17-Feb-2026 19:14:50 UTC] PHP Fatal error:  Uncaught Error: Call to a member function close() on null in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php:95
+Stack trace:
+#0 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 95
+[17-Feb-2026 19:18:18 UTC] PHP Warning:  Undefined variable $stmt in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 95
+[17-Feb-2026 19:18:18 UTC] PHP Fatal error:  Uncaught Error: Call to a member function close() on null in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php:95
+Stack trace:
+#0 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 95
+[17-Feb-2026 19:32:55 UTC] PHP Warning:  Undefined variable $stmt in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 96
+[17-Feb-2026 19:32:55 UTC] PHP Fatal error:  Uncaught Error: Call to a member function close() on null in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php:96
+Stack trace:
+#0 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 96
+[17-Feb-2026 23:05:40 UTC] Datos recibidos en iniciar_ciclo.php: Array
+(
+    [id_estanque] => 14
+    [fecha_siembra] => 2026-03-08
+    [cantidad_organismos_sembrados] => 88000
+    [talla_organismos_sembrados] => 8
+    [origen_organismos] => comprado
+    [notas] => tilapias sureste
+    [id_proveedor] => 4
+)
+
+[17-Feb-2026 23:06:36 UTC] PHP Warning:  Undefined variable $stmt in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 96
+[17-Feb-2026 23:06:36 UTC] PHP Fatal error:  Uncaught Error: Call to a member function close() on null in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php:96
+Stack trace:
+#0 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 96
+[17-Feb-2026 23:44:19 UTC] PHP Warning:  Undefined variable $stmt in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 96
+[17-Feb-2026 23:44:19 UTC] PHP Fatal error:  Uncaught Error: Call to a member function close() on null in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php:96
+Stack trace:
+#0 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 96
+[17-Feb-2026 23:45:23 UTC] PHP Warning:  Undefined variable $stmt in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 96
+[17-Feb-2026 23:45:23 UTC] PHP Fatal error:  Uncaught Error: Call to a member function close() on null in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php:96
+Stack trace:
+#0 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 96
+[18-Feb-2026 00:20:00 UTC] PHP Warning:  Undefined variable $stmt in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 123
+[18-Feb-2026 00:20:00 UTC] PHP Fatal error:  Uncaught Error: Call to a member function close() on null in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php:123
+Stack trace:
+#0 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/insertar_movimiento.php on line 123
+[18-Feb-2026 18:56:38 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 18:56:41 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 18:56:45 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 18:56:58 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 19:09:31 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 19:09:41 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 19:09:42 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 19:09:42 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 19:09:46 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 19:10:10 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 19:10:13 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 19:10:14 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 19:10:14 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 19:10:14 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 19:10:16 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[18-Feb-2026 19:11:17 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[19-Feb-2026 21:20:01 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[20-Feb-2026 18:37:02 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[20-Feb-2026 18:38:34 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[21-Feb-2026 00:18:55 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[21-Feb-2026 00:18:55 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[21-Feb-2026 00:18:55 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[21-Feb-2026 00:20:12 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[21-Feb-2026 00:35:19 UTC] PHP Fatal error:  Uncaught mysqli_sql_exception: Unknown column 'c.id_usuario' in 'WHERE' in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php:17
+Stack trace:
+#0 /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php(17): mysqli->query()
+#1 {main}
+  thrown in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos_usuario.php on line 17
+[21-Feb-2026 01:35:09 UTC] PHP Warning:  Undefined variable $id_usuario in /home/tintalmx/public_html/estanques/api/listar_ciclos_activos.php on line 8
+[27-Feb-2026 02:47:08 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[27-Feb-2026 02:47:37 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[27-Feb-2026 02:47:52 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[27-Feb-2026 02:49:26 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[27-Feb-2026 05:17:58 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[27-Feb-2026 05:18:18 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[27-Feb-2026 05:18:54 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[27-Feb-2026 05:19:03 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[27-Feb-2026 05:23:32 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[27-Feb-2026 05:23:51 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[27-Feb-2026 05:42:39 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[27-Feb-2026 05:47:21 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[27-Feb-2026 17:26:32 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[27-Feb-2026 17:33:36 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[27-Feb-2026 22:18:56 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[28-Feb-2026 02:19:26 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[28-Feb-2026 02:44:35 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[28-Feb-2026 19:35:01 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[28-Feb-2026 19:47:54 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[28-Feb-2026 19:49:44 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[28-Feb-2026 19:51:04 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[28-Feb-2026 19:59:34 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[01-Mar-2026 16:36:37 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[01-Mar-2026 16:41:08 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[01-Mar-2026 16:50:45 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[01-Mar-2026 17:01:07 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[01-Mar-2026 17:14:26 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[01-Mar-2026 17:19:05 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[01-Mar-2026 18:01:32 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[01-Mar-2026 19:59:13 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[01-Mar-2026 19:59:13 UTC] PHP Warning:  Undefined array key "cerrarCiclo" in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 120
+[01-Mar-2026 19:59:13 UTC] PHP Warning:  Undefined array key "secarEstanque" in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 121
+[01-Mar-2026 19:59:13 UTC] PHP Warning:  Undefined array key "cerrarCiclo" in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 120
+[01-Mar-2026 19:59:13 UTC] PHP Warning:  Undefined array key "secarEstanque" in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 121
+[01-Mar-2026 23:57:09 UTC] PHP Warning:  Undefined array key "kilos" in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 28
+[01-Mar-2026 23:57:09 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 59
+[02-Mar-2026 18:07:49 UTC] PHP Warning:  Undefined array key "kilos" in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 28
+[02-Mar-2026 18:07:49 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 59
+[02-Mar-2026 18:36:02 UTC] PHP Warning:  Undefined array key "kilos" in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 28
+[02-Mar-2026 18:36:02 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 56
+[02-Mar-2026 19:51:16 UTC] PHP Warning:  Undefined array key "kilos" in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 28
+[02-Mar-2026 19:51:16 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 56
+[02-Mar-2026 20:50:40 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 60
+[02-Mar-2026 21:14:15 UTC] PHP Parse error:  syntax error, unexpected identifier "monto_total" in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 43
+[02-Mar-2026 21:15:47 UTC] PHP Warning:  Undefined variable $id_ciclo in /home/tintalmx/public_html/estanques/api/insertar_cosecha.php on line 60
